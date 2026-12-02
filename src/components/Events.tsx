@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Clock,
   MapPin,
+  Play,
   Tag,
   User,
   X,
@@ -18,25 +19,89 @@ import creaJovem from '../assets/CREA_JOVEM.png'
 
 const STORAGE_KEY = 'aeah_registered_events'
 
-const CATEGORIES = ['Todos', 'Curso', 'Palestra', 'Social', 'Workshop'] as const
+const CATEGORIES = ['Todos', 'Curso', 'Palestra', 'Social', 'Workshop', 'Podcast'] as const
 
+/** Extrai o ID do vídeo de links youtube.com/watch?v=, youtu.be/, /embed/, /shorts/ e /live/. */
+function getYoutubeId(url?: string): string | null {
+  if (!url) return null
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/,
+  )
+  return match ? match[1] : null
+}
+
+function getEventImage(event: AssociationEvent): string {
+  if (event.image) return event.image
+  const id = getYoutubeId(event.youtubeUrl)
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : ''
+}
+
+/*
+ * Episódios de podcast: basta adicionar um item como este ao array EVENTS.
+ * A miniatura vem automaticamente do YouTube (o campo `image` é opcional).
+ *
+ * {
+ *   id: 'p1',
+ *   title: 'AEAH Podcast #01 – Título do episódio',
+ *   description: 'Resumo do episódio...',
+ *   date: '15 de Novembro, 2026',
+ *   time: '58 min',
+ *   location: 'YouTube',
+ *   capacity: 0,
+ *   registeredCount: 0,
+ *   category: 'Podcast',
+ *   price: 'Gratuito (Aberto ao Público)',
+ *   speaker: 'Nome do convidado - Profissão',
+ *   youtubeUrl: 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
+ * },
+ */
 const EVENTS: AssociationEvent[] = [
   {
-    id: 'e1',
-    title: 'Curso Presencial e Gratuito com Certificado: Drones na Engenharia: Tecnologia, Inovação e Aplicações',
+    id: 'p3',
+    title: 'Engenharia em Ação #03 – Engenharia Civil na Prática',
     description:
-      'Participe do Curso Presencial e Gratuito: Drones na Engenharia – Tecnologia, Inovação e Aplicações e descubra como essa tecnologia está transformando o mercado da construção civil...',
-    date: '01 de Agosto, 2026',
-    time: '08:00 - 12:00',
-    location: 'Escritório da AEAH - R. Zacarias Costa Camargo, 718 - Remanso Campineiro, Hortolândia - SP',
-    image: pagecurso,
-    capacity: 120,
-    registeredCount: 84,
-    category: 'Workshop',
+      'Como é a carreira de um engenheiro civil fora da sala de aula? Recebemos o Eng. Civil Mateus Lima, inspetor do Crea-SP em Hortolândia e membro da AEAH, para falar sobre trajetória profissional, carreira e o dia a dia da engenharia civil na prática, numa conversa para quem está começando e para quem já atua na área.',
+    date: '02 de Dezembro, 2026',
+    time: 'Assista quando quiser',
+    location: 'YouTube – Podcast Engenharia em Ação',
+    capacity: 0,
+    registeredCount: 0,
+    category: 'Podcast',
     price: 'Gratuito (Aberto ao Público)',
-    speaker: 'EKesley Luís Moraes - Engenheiro Ambiental',
-    registrationLink: 'https://hortolandia.portalsca.com.br/',
-  },{
+    speaker: 'Eng. Civil Mateus Lima - Inspetor do Crea-SP em Hortolândia',
+    youtubeUrl: 'https://www.youtube.com/watch?v=gwHU_y8NA7M',
+  },
+  {
+    id: 'p2',
+    title: 'Engenharia em Ação #02 – Engenharia e Políticas Públicas Municipais',
+    description:
+      'Qual é o papel da engenharia na construção de cidades melhores? Recebemos o engenheiro civil Valdir Zapelon, Gerente Regional do Crea-SP, para falar sobre engenharia e políticas públicas municipais, e sobre como os profissionais podem contribuir com o desenvolvimento de Hortolândia e região.',
+    date: '19 de Novembro, 2026',
+    time: 'Assista quando quiser',
+    location: 'YouTube – Podcast Engenharia em Ação',
+    capacity: 0,
+    registeredCount: 0,
+    category: 'Podcast',
+    price: 'Gratuito (Aberto ao Público)',
+    speaker: 'Eng. Civil Valdir Zapelon - Gerente Regional do Crea-SP',
+    youtubeUrl: 'https://www.youtube.com/watch?v=9MO1KXv13-E',
+  },
+  {
+    id: 'p1',
+    title: 'Engenharia em Ação #01 – O Papel da Mútua no Sucesso do Profissional',
+    description:
+      'Como a Mútua pode impulsionar a carreira de engenheiros, agrônomos, geólogos e técnicos? O presidente da AEAH, Eng. Civil Wagner Lucinda Barbosa, recebe o Eng. Eletricista Renato Archanjo, Diretor-Geral da Mútua-SP, para um balanço dos seis anos da gestão: a análise de benefícios pela internet no lugar dos processos em papel, empréstimos em até 60 meses, crescimento de mais de 114% na base de associados, a nova plataforma Mútua 360 com inteligência artificial, o programa Mútua Júnior e a futura sede na Avenida Paulista.',
+    date: '12 de Novembro, 2026',
+    time: 'Assista quando quiser',
+    location: 'YouTube – Podcast Engenharia em Ação',
+    capacity: 0,
+    registeredCount: 0,
+    category: 'Podcast',
+    price: 'Gratuito (Aberto ao Público)',
+    speaker: 'Eng. Eletricista Renato Archanjo - Diretor-Geral da Mútua-SP',
+    youtubeUrl: 'https://www.youtube.com/watch?v=RGW1jRC1i-g',
+  },
+  {
     id: 'e2',
     title: 'Inscrições abertas para o XIII Encontro Estadual Crea-SP Jovem',
     description:
@@ -52,7 +117,22 @@ const EVENTS: AssociationEvent[] = [
     speaker: 'EKesley Luís Moraes - Engenheiro Ambiental',
     registrationLink: 'https://creajovem.com/encontro-crea-jovem/',
   },
-
+  {
+    id: 'e1',
+    title: 'Curso Presencial e Gratuito com Certificado: Drones na Engenharia: Tecnologia, Inovação e Aplicações',
+    description:
+      'Participe do Curso Presencial e Gratuito: Drones na Engenharia – Tecnologia, Inovação e Aplicações e descubra como essa tecnologia está transformando o mercado da construção civil...',
+    date: '01 de Agosto, 2026',
+    time: '08:00 - 12:00',
+    location: 'Escritório da AEAH - R. Zacarias Costa Camargo, 718 - Remanso Campineiro, Hortolândia - SP',
+    image: pagecurso,
+    capacity: 120,
+    registeredCount: 84,
+    category: 'Workshop',
+    price: 'Gratuito (Aberto ao Público)',
+    speaker: 'EKesley Luís Moraes - Engenheiro Ambiental',
+    registrationLink: 'https://hortolandia.portalsca.com.br/',
+  },
 ]
 
 type RegStatus = 'idle' | 'loading' | 'success'
@@ -197,12 +277,13 @@ export default function Events() {
           {filteredEvents.map((event) => {
             const isRegistered = registeredEvents.includes(event.id)
             const isExclusive = event.price.includes('Exclusivo')
+            const isVideo = Boolean(event.youtubeUrl)
 
             return (
               <article key={event.id} className={styles.card}>
                 <div className={styles.media}>
                   <img
-                    src={event.image}
+                    src={getEventImage(event)}
                     alt={event.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"
@@ -241,7 +322,8 @@ export default function Events() {
                     <li>
                       <User size={15} />
                       <span>
-                        Palestrante: <strong>{event.speaker}</strong>
+                        {event.category === 'Podcast' ? 'Convidado' : 'Palestrante'}:{' '}
+                        <strong>{event.speaker}</strong>
                       </span>
                     </li>
                   </ul>
@@ -249,14 +331,26 @@ export default function Events() {
 
                 <footer className={styles.footer}>
                   <div className={styles.price}>
-                    <span className={styles.priceLabel}>Inscrições / Valor</span>
+                    <span className={styles.priceLabel}>
+                      {isVideo ? 'Acesso' : 'Inscrições / Valor'}
+                    </span>
                     <span className={styles.priceValue}>
                       <Tag size={12} />
                       {event.price}
                     </span>
                   </div>
 
-                  {isRegistered ? (
+                  {isVideo ? (
+                    <a
+                      href={event.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.register}
+                    >
+                      <Play size={14} />
+                      <span>Assistir no YouTube</span>
+                    </a>
+                  ) : isRegistered ? (
                     <span className={styles.registered}>
                       <Check size={14} />
                       Inscrito!
