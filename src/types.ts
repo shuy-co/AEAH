@@ -15,14 +15,17 @@ export interface AssociationEvent {
   date: string
   time: string
   location: string
-  image: string
+  /** Opcional quando `youtubeUrl` é informado: usa a miniatura do vídeo. */
+  image?: string
   capacity: number
   registeredCount: number
-  category: 'Curso' | 'Palestra' | 'Social' | 'Workshop'
+  category: 'Curso' | 'Palestra' | 'Social' | 'Workshop' | 'Podcast'
   price: string
   speaker: string
   speakerBio?: string
   registrationLink?: string
+  /** Link do episódio/vídeo no YouTube. O card mostra "Assistir no YouTube". */
+  youtubeUrl?: string
 }
 
 export interface MemberFormData {
