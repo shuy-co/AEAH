@@ -17,6 +17,7 @@ const QUICK_LINKS = [
   { id: 'events', label: 'Eventos' },
   { id: 'join', label: 'Seja Associado' },
   { id: 'contact', label: 'Contato' },
+  { id: 'transparency', label: 'Transparência' },
 ]
 
 const PARTNERS = [

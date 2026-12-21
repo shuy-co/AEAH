@@ -16,10 +16,19 @@ import section from './section.module.css'
 import styles from './Events.module.css'
 import pagecurso from '../assets/PAGE_CURSO.png'
 import creaJovem from '../assets/CREA_JOVEM.png'
+import mutua49Anos from '../assets/MUTUA_49_ANOS.png'
 
 const STORAGE_KEY = 'aeah_registered_events'
 
-const CATEGORIES = ['Todos', 'Curso', 'Palestra', 'Social', 'Workshop', 'Podcast'] as const
+const CATEGORIES = [
+  'Todos',
+  'Curso',
+  'Palestra',
+  'Social',
+  'Workshop',
+  'Podcast',
+  'Notícia',
+] as const
 
 /** Extrai o ID do vídeo de links youtube.com/watch?v=, youtu.be/, /embed/, /shorts/ e /live/. */
 function getYoutubeId(url?: string): string | null {
@@ -56,6 +65,18 @@ function getEventImage(event: AssociationEvent): string {
  * },
  */
 const EVENTS: AssociationEvent[] = [
+  {
+    id: 'n1',
+    title: 'Parabéns, Mútua! 49 anos ao lado de quem constrói o país',
+    description:
+      'Neste 7 de dezembro, a Mútua – Caixa de Assistência dos Profissionais do Crea completa 49 anos de história. Desde 1977, apoia os profissionais da engenharia, agronomia e geociências em cada fase da carreira. A AEAH parabeniza a Mútua por essa trajetória.',
+    date: '07 de Dezembro, 2026',
+    image: mutua49Anos,
+    capacity: 0,
+    registeredCount: 0,
+    category: 'Notícia',
+    price: '',
+  },
   {
     id: 'p3',
     title: 'Engenharia em Ação #03 – Engenharia Civil na Prática',
@@ -278,6 +299,7 @@ export default function Events() {
             const isRegistered = registeredEvents.includes(event.id)
             const isExclusive = event.price.includes('Exclusivo')
             const isVideo = Boolean(event.youtubeUrl)
+            const isNews = event.category === 'Notícia'
 
             return (
               <article key={event.id} className={styles.card}>
@@ -292,13 +314,15 @@ export default function Events() {
                     <span className={styles.badgeCategory}>
                       {event.category}
                     </span>
-                    <span
-                      className={
-                        isExclusive ? styles.badgeExclusive : styles.badgeOpen
-                      }
-                    >
-                      {isExclusive ? 'Associados' : 'Aberto ao Público'}
-                    </span>
+                    {!isNews && (
+                      <span
+                        className={
+                          isExclusive ? styles.badgeExclusive : styles.badgeOpen
+                        }
+                      >
+                        {isExclusive ? 'Associados' : 'Aberto ao Público'}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -311,36 +335,56 @@ export default function Events() {
                       <Calendar size={15} />
                       <span>{event.date}</span>
                     </li>
-                    <li>
-                      <Clock size={15} />
-                      <span>{event.time}</span>
-                    </li>
-                    <li>
-                      <MapPin size={15} />
-                      <span>{event.location}</span>
-                    </li>
-                    <li>
-                      <User size={15} />
-                      <span>
-                        {event.category === 'Podcast' ? 'Convidado' : 'Palestrante'}:{' '}
-                        <strong>{event.speaker}</strong>
-                      </span>
-                    </li>
+                    {event.time && (
+                      <li>
+                        <Clock size={15} />
+                        <span>{event.time}</span>
+                      </li>
+                    )}
+                    {event.location && (
+                      <li>
+                        <MapPin size={15} />
+                        <span>{event.location}</span>
+                      </li>
+                    )}
+                    {event.speaker && (
+                      <li>
+                        <User size={15} />
+                        <span>
+                          {event.category === 'Podcast' ? 'Convidado' : 'Palestrante'}:{' '}
+                          <strong>{event.speaker}</strong>
+                        </span>
+                      </li>
+                    )}
                   </ul>
                 </div>
 
                 <footer className={styles.footer}>
-                  <div className={styles.price}>
-                    <span className={styles.priceLabel}>
-                      {isVideo ? 'Acesso' : 'Inscrições / Valor'}
-                    </span>
-                    <span className={styles.priceValue}>
-                      <Tag size={12} />
-                      {event.price}
-                    </span>
-                  </div>
+                  {event.price ? (
+                    <div className={styles.price}>
+                      <span className={styles.priceLabel}>
+                        {isVideo ? 'Acesso' : 'Inscrições / Valor'}
+                      </span>
+                      <span className={styles.priceValue}>
+                        <Tag size={12} />
+                        {event.price}
+                      </span>
+                    </div>
+                  ) : (
+                    <span />
+                  )}
 
-                  {isVideo ? (
+                  {isNews ? (
+                    <a
+                      href={getEventImage(event)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.register}
+                    >
+                      <span>Ver arte completa</span>
+                      <ChevronRight size={14} />
+                    </a>
+                  ) : isVideo ? (
                     <a
                       href={event.youtubeUrl}
                       target="_blank"

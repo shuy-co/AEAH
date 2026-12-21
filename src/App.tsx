@@ -7,9 +7,10 @@ import Footer from './components/Footer'
 import Hero from './components/Hero'
 import JoinForm from './components/JoinForm'
 import Navbar from './components/Navbar'
+import Transparency from './components/Transparency'
 import styles from './App.module.css'
 
-const SECTIONS = ['home', 'about', 'benefits', 'events', 'join', 'contact']
+const SECTIONS = ['home', 'about', 'benefits', 'events', 'join', 'contact', 'transparency']
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home')
@@ -55,6 +56,7 @@ export default function App() {
         <Events />
         <JoinForm />
         <Contact />
+        <Transparency />
       </main>
 
       <Footer onNavigate={handleNavigate} />
